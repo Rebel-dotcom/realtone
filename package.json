@@ -1,0 +1,7 @@
+{
+  "name": "realtone-saas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RealTone AI Text Humanizer & Tone Analyzer Micro-SaaS"
+}
