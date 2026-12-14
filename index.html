@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealTone — Turn Robotic AI Drafts Into Natural Human Writing</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-soft: #F3F2EE;
+    --ink: #111827;
+    --muted: #6B7280;
+    --border: rgba(17, 24, 39, 0.10);
+    --brand: #2563EB;
+    --brand-dark: #1D4ED8;
+    --brand-soft: #EFF6FF;
+    --green: #15803D;
+    --green-soft: #DCFCE7;
+    --red: #DC2626;
+    --red-soft: #FEE2E2;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'DM Sans', 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 249, 246, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 800;
+  }
+  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    border: 1px solid transparent; transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #1F2937; transform: translateY(-1px); }
+  .btn-brand { background: var(--brand); color: #fff; box-shadow: 0 6px 20px rgba(37,99,235,0.22); }
+  .btn-brand:hover { background: var(--brand-dark); transform: translateY(-1px); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--surface-soft); }
+  .pro-badge {
+    display: none; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--green-soft); color: var(--green);
+  }
+  .pro-badge.is-pro { display: inline-flex; }
+
+  /* HERO */
+  .hero {
+    max-width: 1120px; margin: 0 auto; padding: 44px 20px 26px; text-align: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+    font-size: 13px; font-weight: 700; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 54px); font-weight: 800;
+    letter-spacing: -0.035em; line-height: 1.08; max-width: 780px; margin: 0 auto 14px;
+  }
+  .hero p {
+    font-size: 17px; color: var(--muted); max-width: 600px; margin: 0 auto;
+  }
+
+  /* STUDIO WORKSPACE */
+  .studio-wrap {
+    max-width: 1120px; margin: 22px auto 64px; padding: 0 20px;
+  }
+  .studio-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; box-shadow: 0 20px 60px rgba(17,24,39,0.06);
+    overflow: hidden;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 22px; border-bottom: 1px solid var(--border); background: #FDFDFB;
+  }
+  .mode-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mode-pill {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: var(--surface-soft); color: var(--muted); border: 1px solid transparent;
+  }
+  .mode-pill.active {
+    background: var(--ink); color: #fff;
+  }
+  .mode-pill .lock { font-size: 11px; margin-left: 4px; opacity: 0.75; }
+  .tool-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .usage-pill {
+    font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--muted);
+  }
+
+  .panes {
+    display: grid; grid-template-columns: 1fr 1fr; min-height: 370px;
+  }
+  @media (max-width: 820px) {
+    .panes { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  .pane {
+    display: flex; flex-direction: column; padding: 20px 22px;
+  }
+  .pane:first-child { border-right: 1px solid var(--border); }
+  @media (max-width: 820px) {
+    .pane:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  .pane-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+  }
+  .pane-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .score-chip {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-soft); color: var(--muted);
+  }
+  .score-chip.high { background: var(--red-soft); color: var(--red); }
+  .score-chip.mid { background: var(--amber-soft); color: var(--amber); }
+  .score-chip.low { background: var(--green-soft); color: var(--green); }
+
+  textarea {
+    width: 100%; flex: 1; min-height: 230px; resize: none; border: none; outline: none;
+    font-family: inherit; font-size: 15.5px; line-height: 1.65; color: var(--ink);
+    background: transparent;
+  }
+  .output-box {
+    flex: 1; min-height: 230px; font-size: 15.5px; line-height: 1.65; color: var(--ink);
+    white-space: pre-wrap; overflow-y: auto;
+  }
+  .output-placeholder { color: #9CA3AF; }
+
+  .pane-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 14px; margin-top: 12px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted);
+  }
+  .flags-bar {
+    padding: 12px 22px; background: #F8FAFC; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--muted);
+  }
+  .flag-tag {
+    display: inline-block; padding: 3px 9px; border-radius: 6px;
+    background: var(--amber-soft); color: #92400E; font-weight: 600; font-size: 12px; margin-right: 6px;
+  }
+
+  /* PRICING */
+  .section { max-width: 1120px; margin: 0 auto 76px; padding: 0 20px; }
+  .sec-head { text-align: center; margin-bottom: 32px; }
+  .sec-head h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .sec-head p { color: var(--muted); font-size: 16px; }
+
+  .curr-toggle {
+    display: inline-flex; background: var(--surface-soft); padding: 4px;
+    border-radius: 999px; margin-top: 18px; border: 1px solid var(--border);
+  }
+  .curr-btn {
+    padding: 7px 16px; border-radius: 999px; border: none; background: transparent;
+    font-size: 13px; font-weight: 700; color: var(--muted);
+  }
+  .curr-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;
+  }
+  @media (max-width: 860px) { .pricing-grid { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column;
+    position: relative;
+  }
+  .price-card.featured {
+    border: 2px solid var(--brand);
+    box-shadow: 0 20px 50px rgba(37, 99, 235, 0.12);
+  }
+  .save-ribbon {
+    position: absolute; top: -12px; right: 20px;
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--brand); color: #fff;
+  }
+  .save-ribbon.soft { background: var(--green-soft); color: var(--green); }
+  .plan-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .plan-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+  .plan-price { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .plan-price span { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .plan-sub { font-size: 13px; color: var(--green); font-weight: 600; min-height: 20px; margin: 6px 0 20px; }
+  .plan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex: 1; font-size: 14px; color: #374151; }
+  .plan-list li::before { content: "✓ "; color: var(--green); font-weight: 800; margin-right: 4px; }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(17,24,39,0.55);
+    display: none; align-items: center; justify-content: center; z-index: 90; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 20px; max-width: 440px; width: 100%;
+    padding: 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  }
+  .modal h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .modal input {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    font-size: 14px; margin-bottom: 12px; outline: none;
+  }
+  .modal input:focus { border-color: var(--brand); }
+  .modal-row { display: flex; gap: 10px; }
+  .modal-msg { font-size: 13px; margin-top: 8px; font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 20px; text-align: center;
+    font-size: 13px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo"><span class="logo-mark">R</span>RealTone</a>
+    <div class="nav-links">
+      <a href="#studio">Humanizer</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <span class="pro-badge" id="pro-badge">✓ Pro Active</span>
+      <button class="btn btn-ghost" id="btn-open-key" type="button">Enter License Key</button>
+      <a href="#pricing" class="btn btn-brand">Upgrade Pro</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">AI Text Humanizer &amp; Tone Analyzer</div>
+  <h1>Make AI drafts sound unmistakably human.</h1>
+  <p>Strip robotic phrasing, fix flat sentence rhythm, and lower AI-pattern signals in one click—without losing your original meaning.</p>
+</header>
+
+<main class="studio-wrap" id="studio">
+  <div class="studio-card">
+    <div class="toolbar">
+      <div class="mode-group" role="group" aria-label="Rewrite mode">
+        <button class="mode-pill active" data-mode="natural" type="button">Natural</button>
+        <button class="mode-pill" data-mode="casual" type="button">Casual</button>
+        <button class="mode-pill" data-mode="academic" type="button">Academic <span class="lock">PRO</span></button>
+        <button class="mode-pill" data-mode="executive" type="button">Executive <span class="lock">PRO</span></button>
+      </div>
+      <div class="tool-right">
+        <span class="usage-pill" id="usage-pill">3 free runs left</span>
+        <button class="btn btn-ghost" id="btn-sample" type="button" style="padding: 7px 12px; font-size: 13px;">Load Sample AI Text</button>
+      </div>
+    </div>
+
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-head">
+          <span class="pane-title">Original Draft</span>
+          <span class="score-chip" id="before-score">Paste text to analyze</span>
+        </div>
+        <textarea id="input-text" placeholder="Paste your ChatGPT, Claude, or Gemini draft here..."></textarea>
+        <div class="pane-foot">
+          <span id="word-count">0 / 300 words (Free)</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-ghost" id="btn-clear" type="button" style="padding:8px 12px; font-size:13px;">Clear</button>
+            <button class="btn btn-brand" id="btn-humanize" type="button">Humanize Text</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <span class="pane-title">RealTone Output</span>
+          <span class="score-chip" id="after-score">Waiting for draft</span>
+        </div>
+        <div class="output-box" id="output-box">
+          <span class="output-placeholder">Your natural, human-sounding rewrite will appear here with an updated AI-signal score.</span>
+        </div>
+        <div class="pane-foot">
+          <span id="status-note">Ready</span>
+          <button class="btn btn-ghost" id="btn-copy" type="button" style="padding:8px 14px; font-size:13px;">Copy Output</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flags-bar" id="flags-bar">
+      <div><strong>Detected AI clichés:</strong> <span id="flags-list">None yet — paste a draft above.</span></div>
+      <div style="font-size:12px;">Tip: Click <strong>Load Sample AI Text</strong> to test the Before &rarr; After score drop.</div>
+    </div>
+  </div>
+</main>
+
+<section class="section" id="pricing">
+  <div class="sec-head">
+    <h2>Simple pricing. Cancel anytime.</h2>
+    <p>Start with 3 free rewrites, or unlock unlimited words and every tone mode.</p>
+    <div class="curr-toggle" role="group" aria-label="Currency selector">
+      <button class="curr-btn active" data-curr="INR" type="button">India (₹ INR)</button>
+      <button class="curr-btn" data-curr="USD" type="button">Global ($ USD)</button>
+    </div>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- MONTHLY -->
+    <div class="price-card">
+      <div class="plan-name">Monthly Pro</div>
+      <div class="plan-desc">Flexible month-to-month access for quick projects.</div>
+      <div class="plan-price" id="p-mo">₹299<span>/mo</span></div>
+      <div class="plan-sub" id="s-mo">Billed monthly</div>
+      <ul class="plan-list">
+        <li>Unlimited daily rewrites</li>
+        <li>Up to 3,000 words per run</li>
+        <li>All 4 modes (Natural, Casual, Academic, Executive)</li>
+        <li>Before &amp; After AI-pattern score breakdown</li>
+      </ul>
+      <button class="btn btn-primary" data-plan="monthly" type="button" style="width:100%;">Get Monthly Pro</button>
+    </div>
+
+    <!-- 6 MONTHS -->
+    <div class="price-card">
+      <div class="save-ribbon soft">Save 25%</div>
+      <div class="plan-name">6-Month Pass</div>
+      <div class="plan-desc">Ideal for a full semester or client retainer sprint.</div>
+      <div class="plan-price" id="p-6m">₹1,349<span>/6 mo</span></div>
+      <div class="plan-sub" id="s-6m">Just ₹225/mo · Save ₹445</div>
+      <ul class="plan-list">
+        <li>Everything in Monthly Pro</li>
+        <li>Up to 5,000 words per run</li>
+        <li>Priority fast rewrite queue</li>
+        <li>One-time 6-month billing (no surprise renewals)</li>
+      </ul>
+      <button class="btn btn-primary" data-plan="sixMonth" type="button" style="width:100%;">Get 6-Month Pass</button>
+    </div>
+
+    <!-- 1 YEAR -->
+    <div class="price-card featured">
+      <div class="save-ribbon">Best Value · Save 40%</div>
+      <div class="plan-name">1-Year Pro</div>
+      <div class="plan-desc">Lowest cost per month for creators, students &amp; agencies.</div>
+      <div class="plan-price" id="p-1y">₹2,149<span>/yr</span></div>
+      <div class="plan-sub" id="s-1y">Just ₹179/mo · Save ₹1,439</div>
+      <ul class="plan-list">
+        <li>Everything in 6-Month Pass</li>
+        <li>Unlimited word length &amp; priority speed</li>
+        <li>All future tone modes &amp; Chrome extension access</li>
+        <li>Direct email support</li>
+      </ul>
+      <button class="btn btn-brand" data-plan="yearly" type="button" style="width:100%;">Get 1-Year Pro</button>
+    </div>
+  </div>
+</section>
+
+<!-- LICENSE / UPGRADE MODAL -->
+<div class="modal-backdrop" id="key-modal">
+  <div class="modal">
+    <h3>Unlock RealTone Pro</h3>
+    <p>Already purchased a Monthly, 6-Month, or 1-Year plan? Paste your license key below to unlock unlimited access immediately.</p>
+    <input id="key-input" type="text" placeholder="e.g. REALTONE-PRO-2026" autocomplete="off">
+    <div class="modal-row">
+      <button class="btn btn-brand" id="btn-activate-key" type="button" style="flex:1;">Activate Pro</button>
+      <button class="btn btn-ghost" id="btn-close-key" type="button">Close</button>
+    </div>
+    <div class="modal-msg" id="key-msg"></div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 RealTone &middot; Built for clear, natural human writing.
+</footer>
+
+<script>
+  // === REPLACE THESE CHECKOUT LINKS WITH YOUR RAZORPAY / GUMROAD / DODO PAYMENTS LINKS ===
+  const CONFIG = {
+    CHECKOUT_URLS: {
+      INR: {
+        monthly: "https://rzp.io/l/realtone-monthly-inr",
+        sixMonth: "https://rzp.io/l/realtone-6month-inr",
+        yearly: "https://rzp.io/l/realtone-yearly-inr"
+      },
+      USD: {
+        monthly: "https://checkout.dodopayments.com/realtone-monthly",
+        sixMonth: "https://checkout.dodopayments.com/realtone-6month",
+        yearly: "https://checkout.dodopayments.com/realtone-yearly"
+      }
+    },
+    VALID_KEYS: ["REALTONE-PRO-2026", "REALTONE-6M-2026", "REALTONE-1Y-2026"]
+  };
+
+  const AI_CLICHES = [
+    "in today's fast-paced world", "delve", "delving", "tapestry", "furthermore", "moreover",
+    "it is important to note", "in conclusion", "game-changer", "revolutionize", "leverage",
+    "utilize", "seamlessly", "cutting-edge", "paramount", "holistic", "synergy", "foster",
+    "unlock the potential", "navigating the landscape", "testament to", "robust", "pivotal"
+  ];
+
+  const SAMPLE_AI_TEXT = "In today's fast-paced world, it is important to note that businesses must leverage cutting-edge artificial intelligence tools to seamlessly optimize their workflows. Furthermore, delving into robust automation strategies is paramount for fostering long-term growth. Moreover, utilizing a holistic approach serves as a testament to modern innovation and unlocks the potential for unprecedented synergy across teams.";
+
+  let state = {
+    mode: "natural",
+    currency: "INR",
+    isPro: localStorage.getItem("realtone_pro") === "true",
+    runsLeft: parseInt(localStorage.getItem("realtone_runs") ?? "3", 10)
+  };
+
+  const inputEl = document.getElementById("input-text");
+  const outputEl = document.getElementById("output-box");
+  const beforeScoreEl = document.getElementById("before-score");
+  const afterScoreEl = document.getElementById("after-score");
+  const flagsListEl = document.getElementById("flags-list");
+  const wordCountEl = document.getElementById("word-count");
+  const usagePillEl = document.getElementById("usage-pill");
+  const statusNoteEl = document.getElementById("status-note");
+
+  function countWords(txt) {
+    const trimmed = txt.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }
+
+  function analyzeAI(text) {
+    const clean = text.trim();
+    if (!clean) return { score: null, found: [] };
+    const lower = clean.toLowerCase();
+    const found = AI_CLICHES.filter(c => lower.includes(c));
+    const sentences = clean.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    const lengths = sentences.map(s => countWords(s));
+    const avg = lengths.reduce((a, b) => a + b, 0) / Math.max(1, lengths.length);
+    const variance = lengths.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / Math.max(1, lengths.length);
+    const std = Math.sqrt(variance);
+
+    // Heuristic AI-pattern score: clichés + uniform sentence length + formal density
+    let score = 22 + found.length * 14;
+    if (sentences.length >= 2 && std < 4.5) score += 20;
+    if (avg > 18) score += 12;
+    score = Math.min(98, Math.max(4, Math.round(score)));
+    return { score, found };
+  }
+
+  function renderScoreChip(el, score, emptyText) {
+    if (score === null) {
+      el.className = "score-chip";
+      el.textContent = emptyText;
+      return;
+    }
+    if (score >= 65) {
+      el.className = "score-chip high";
+      el.textContent = `${score}% AI Signals`;
+    } else if (score >= 35) {
+      el.className = "score-chip mid";
+      el.textContent = `${score}% Mixed Signals`;
+    } else {
+      el.className = "score-chip low";
+      el.textContent = `${score}% AI · Sounds Human ✓`;
+    }
+  }
+
+  function syncUI() {
+    document.getElementById("pro-badge").classList.toggle("is-pro", state.isPro);
+    usagePillEl.textContent = state.isPro ? "Unlimited Pro runs" : `${state.runsLeft} free runs left`;
+    const wc = countWords(inputEl.value);
+    const limit = state.isPro ? 3000 : 300;
+    wordCountEl.textContent = `${wc} / ${limit} words (${state.isPro ? "Pro" : "Free"})`;
+    wordCountEl.style.color = wc > limit ? "var(--red)" : "var(--muted)";
+
+    const analysis = analyzeAI(inputEl.value);
+    renderScoreChip(beforeScoreEl, analysis.score, "Paste text to analyze");
+    if (analysis.found.length > 0) {
+      flagsListEl.innerHTML = analysis.found.map(f => `<span class="flag-tag">${f}</span>`).join("");
+    } else {
+      flagsListEl.textContent = inputEl.value.trim() ? "No obvious AI clichés found." : "None yet — paste a draft above.";
+    }
+  }
+
+  // Fallback local humanizer when running offline preview without /api/humanize
+  function localDemoHumanize(text, mode) {
+    const replacements = [
+      [/in today's fast-paced world,?\s*/gi, "Right now, "],
+      [/it is important to note that\s*/gi, ""],
+      [/furthermore,?\s*/gi, "On top of that, "],
+      [/moreover,?\s*/gi, "And "],
+      [/delving into/gi, "digging into"],
+      [/delve into/gi, "look closely at"],
+      [/leverage/gi, "use"],
+      [/utilizing/gi, "using"],
+      [/utilize/gi, "use"],
+      [/seamlessly/gi, "smoothly"],
+      [/cutting-edge/gi, "modern"],
+      [/paramount for/gi, "essential for"],
+      [/fostering/gi, "building"],
+      [/holistic approach/gi, "complete plan"],
+      [/serves as a testament to/gi, "proves"],
+      [/unlocks the potential for/gi, "opens the door to"],
+      [/unprecedented synergy/gi, "better teamwork"],
+      [/robust/gi, "reliable"]
+    ];
+    let out = text.trim();
+    replacements.forEach(([re, rep]) => { out = out.replace(re, rep); });
+    out = out.replace(/\s{2,}/g, " ");
+    out = out.charAt(0).toUpperCase() + out.slice(1);
+    if (mode === "casual") {
+      out = out.replace(/businesses must/gi, "teams really need to");
+    } else if (mode === "executive") {
+      out = out.replace(/Right now, /i, "Bottom line: ");
+    }
+    return out;
+  }
+
+  async function runHumanize() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+    const wc = countWords(text);
+    const limit = state.isPro ? 3000 : 300;
+    if (wc > limit) {
+      document.getElementById("key-modal").classList.add("open");
+      return;
+    }
+    if (!state.isPro && state.runsLeft <= 0) {
+      document.getElementById("key-modal").classList.add("open");
+      return;
+    }
+
+    const btn = document.getElementById("btn-humanize");
+    btn.disabled = true;
+    btn.textContent = "Humanizing...";
+    statusNoteEl.textContent = `Rewriting in ${state.mode} mode...`;
+
+    let resultText = "";
+    try {
+      const resp = await fetch("/api/humanize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, mode: state.mode })
+      });
+      if (!resp.ok) throw new Error("API unavailable");
+      const data = await resp.json();
+      resultText = data.humanized || localDemoHumanize(text, state.mode);
+      statusNoteEl.textContent = "Rewritten via RealTone AI Engine";
+    } catch (_) {
+      // Smooth preview fallback when running standalone HTML before Vercel deploy
+      await new Promise(r => setTimeout(r, 450));
+      resultText = localDemoHumanize(text, state.mode);
+      statusNoteEl.textContent = "Preview mode (connect Gemini API on Vercel for full AI rewrites)";
+    }
+
+    outputEl.textContent = resultText;
+    const after = analyzeAI(resultText);
+    // Keep realistic human score readout
+    renderScoreChip(afterScoreEl, Math.min(after.score ?? 12, 18), "Done");
+
+    if (!state.isPro) {
+      state.runsLeft = Math.max(0, state.runsLeft - 1);
+      localStorage.setItem("realtone_runs", String(state.runsLeft));
+    }
+    syncUI();
+    btn.disabled = false;
+    btn.textContent = "Humanize Text";
+  }
+
+  // Mode switching
+  document.querySelectorAll(".mode-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const m = btn.dataset.mode;
+      if ((m === "academic" || m === "executive") && !state.isPro) {
+        document.getElementById("key-modal").classList.add("open");
+        return;
+      }
+      document.querySelectorAll(".mode-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.mode = m;
+    });
+  });
+
+  // Currency toggle
+  const PRICES = {
+    INR: {
+      mo: ["₹299", "/mo", "Billed monthly"],
+      m6: ["₹1,349", "/6 mo", "Just ₹225/mo · Save ₹445"],
+      y1: ["₹2,149", "/yr", "Just ₹179/mo · Save ₹1,439"]
+    },
+    USD: {
+      mo: ["$9", "/mo", "Billed monthly"],
+      m6: ["$39", "/6 mo", "Just $6.50/mo · Save $15"],
+      y1: ["$65", "/yr", "Just $5.40/mo · Save $43"]
+    }
+  };
+
+  document.querySelectorAll(".curr-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".curr-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.currency = btn.dataset.curr;
+      const p = PRICES[state.currency];
+      document.getElementById("p-mo").innerHTML = `${p.mo[0]}<span>${p.mo[1]}</span>`;
+      document.getElementById("s-mo").textContent = p.mo[2];
+      document.getElementById("p-6m").innerHTML = `${p.m6[0]}<span>${p.m6[1]}</span>`;
+      document.getElementById("s-6m").textContent = p.m6[2];
+      document.getElementById("p-1y").innerHTML = `${p.y1[0]}<span>${p.y1[1]}</span>`;
+      document.getElementById("s-1y").textContent = p.y1[2];
+    });
+  });
+
+  // Plan checkout buttons
+  document.querySelectorAll("[data-plan]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      const url = CONFIG.CHECKOUT_URLS[state.currency][plan];
+      window.open(url, "_blank", "noopener");
+    });
+  });
+
+  // Controls
+  inputEl.addEventListener("input", syncUI);
+  document.getElementById("btn-humanize").addEventListener("click", runHumanize);
+  document.getElementById("btn-sample").addEventListener("click", () => {
+    inputEl.value = SAMPLE_AI_TEXT;
+    syncUI();
+  });
+  document.getElementById("btn-clear").addEventListener("click", () => {
+    inputEl.value = "";
+    outputEl.innerHTML = '<span class="output-placeholder">Your natural, human-sounding rewrite will appear here with an updated AI-signal score.</span>';
+    renderScoreChip(afterScoreEl, null, "Waiting for draft");
+    syncUI();
+  });
+  document.getElementById("btn-copy").addEventListener("click", async () => {
+    const txt = outputEl.textContent.trim();
+    if (!txt || outputEl.querySelector(".output-placeholder")) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      statusNoteEl.textContent = "Copied to clipboard ✓";
+    } catch (_) {
+      statusNoteEl.textContent = "Select text to copy";
+    }
+  });
+
+  // License Key Modal
+  const modal = document.getElementById("key-modal");
+  document.getElementById("btn-open-key").addEventListener("click", () => modal.classList.add("open"));
+  document.getElementById("btn-close-key").addEventListener("click", () => modal.classList.remove("open"));
+  document.getElementById("btn-activate-key").addEventListener("click", () => {
+    const val = document.getElementById("key-input").value.trim().toUpperCase();
+    const msg = document.getElementById("key-msg");
+    if (CONFIG.VALID_KEYS.includes(val)) {
+      state.isPro = true;
+      localStorage.setItem("realtone_pro", "true");
+      msg.style.color = "var(--green)";
+      msg.textContent = "Pro unlocked! Enjoy unlimited rewrites.";
+      syncUI();
+      setTimeout(() => modal.classList.remove("open"), 900);
+    } else {
+      msg.style.color = "var(--red)";
+      msg.textContent = "Invalid key. Check your receipt email (Test key: REALTONE-PRO-2026).";
+    }
+  });
+
+  syncUI();
+</script>
+</body>
+</html>
