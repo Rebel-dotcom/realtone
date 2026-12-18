@@ -11,11 +11,10 @@
   <style>
     :root {
       --bg: #05060A;
-      --bg-elev: rgba(15, 17, 26, 0.78);
-      --bg-card: rgba(18, 20, 31, 0.72);
-      --bg-input: rgba(8, 10, 16, 0.75);
+      --bg-card: rgba(18, 20, 31, 0.76);
+      --bg-input: rgba(8, 10, 16, 0.78);
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.17);
       --text: #F8FAFC;
       --muted: #94A3B8;
       --dim: #64748B;
@@ -27,7 +26,6 @@
       --emerald-bright: #34D399;
       --rose: #F43F5E;
       --amber: #F59E0B;
-      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +41,6 @@
       position: relative;
     }
 
-    /* Cyber Grid + Ambient Neon Glows */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -76,7 +73,7 @@
     }
 
     .nav {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       height: 62px;
       padding: 0 18px;
@@ -84,7 +81,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      background: rgba(11, 13, 21, 0.72);
+      background: rgba(11, 13, 21, 0.76);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
@@ -129,7 +126,6 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.02em;
     }
 
     .live-dot {
@@ -149,18 +145,22 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
-    .nav-links a {
+    .nav-links a, .nav-link-btn {
       text-decoration: none;
       color: var(--muted);
       font-size: 14px;
       font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       transition: color 0.18s ease;
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover, .nav-link-btn:hover { color: var(--text); }
 
     .nav-actions {
       display: flex;
@@ -188,7 +188,7 @@
     .btn:active { transform: scale(0.97); }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -209,27 +209,16 @@
       box-shadow: 0 6px 32px rgba(139, 92, 246, 0.65), 0 0 20px rgba(6, 182, 212, 0.35);
     }
 
-    .btn-neon:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn-neon:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
-    .btn-white {
-      background: #F8FAFC;
-      color: #05060A;
-    }
-
-    .btn-white:hover {
-      background: #E2E8F0;
-      transform: translateY(-1px);
-    }
+    .btn-white { background: #F8FAFC; color: #05060A; }
+    .btn-white:hover { background: #E2E8F0; transform: translateY(-1px); }
 
     /* Hero */
     .hero {
       max-width: 820px;
       margin: 0 auto;
-      padding: 58px 20px 30px;
+      padding: 50px 20px 26px;
       text-align: center;
     }
 
@@ -247,16 +236,16 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
       font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(36px, 6vw, 62px);
+      font-size: clamp(34px, 6vw, 60px);
       line-height: 1.04;
       letter-spacing: -0.04em;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .grad-text {
@@ -268,10 +257,10 @@
 
     .hero p {
       color: var(--muted);
-      font-size: clamp(15.5px, 2vw, 18px);
+      font-size: clamp(15px, 2vw, 17.5px);
       line-height: 1.6;
       max-width: 600px;
-      margin: 0 auto 22px;
+      margin: 0 auto 20px;
     }
 
     .trust-strip {
@@ -282,12 +271,6 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
       color: var(--dim);
-    }
-
-    .trust-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     /* Main Cyber Studio Card */
@@ -301,12 +284,12 @@
       position: relative;
       border-radius: 26px;
       padding: 1.5px;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(255, 255, 255, 0.08) 45%, rgba(6, 182, 212, 0.45));
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.52), rgba(255, 255, 255, 0.08) 45%, rgba(6, 182, 212, 0.45));
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(139, 92, 246, 0.12);
     }
 
     .studio-card {
-      background: rgba(11, 13, 21, 0.94);
+      background: rgba(11, 13, 21, 0.95);
       backdrop-filter: blur(20px);
       border-radius: 24.5px;
       overflow: hidden;
@@ -364,18 +347,14 @@
       border-radius: 5px;
       background: rgba(255, 255, 255, 0.1);
       color: var(--cyan-bright);
-      letter-spacing: 0.04em;
     }
 
-    .mode-pill.active .pro-tag {
-      background: rgba(0, 0, 0, 0.28);
-      color: #fff;
-    }
+    .mode-pill.active .pro-tag { background: rgba(0, 0, 0, 0.28); color: #fff; }
 
     .tool-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -396,6 +375,64 @@
       color: var(--emerald-bright);
     }
 
+    /* Smart Content Presets Bar */
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(139, 92, 246, 0.04);
+    }
+
+    .presets-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .presets-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin-right: 4px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .preset-chip.active {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: rgba(6, 182, 212, 0.48);
+      color: var(--cyan-bright);
+    }
+
+    .preset-tip {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* Editor Panes */
     .panes {
       display: grid;
@@ -406,13 +443,10 @@
       padding: 20px 22px 18px;
       display: flex;
       flex-direction: column;
-      min-height: 365px;
-      position: relative;
+      min-height: 360px;
     }
 
-    .pane:first-child {
-      border-right: 1px solid var(--border);
-    }
+    .pane:first-child { border-right: 1px solid var(--border); }
 
     .pane-head {
       display: flex;
@@ -423,9 +457,6 @@
     }
 
     .pane-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-family: "JetBrains Mono", monospace;
       font-size: 11.5px;
       font-weight: 700;
@@ -450,37 +481,12 @@
       transition: all 0.25s ease;
     }
 
-    .score-pill.high {
-      background: rgba(244, 63, 94, 0.12);
-      border-color: rgba(244, 63, 94, 0.38);
-      color: #FDA4AF;
-    }
+    .score-pill.high { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.38); color: #FDA4AF; }
+    .score-pill.mid { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.38); color: #FCD34D; }
+    .score-pill.low { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.42); color: var(--emerald-bright); }
 
-    .score-pill.mid {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.38);
-      color: #FCD34D;
-    }
-
-    .score-pill.low {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.42);
-      color: var(--emerald-bright);
-    }
-
-    .gauge-svg {
-      width: 22px;
-      height: 22px;
-      transform: rotate(-90deg);
-      flex-shrink: 0;
-    }
-
-    .gauge-bg {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.12);
-      stroke-width: 3;
-    }
-
+    .gauge-svg { width: 22px; height: 22px; transform: rotate(-90deg); flex-shrink: 0; }
+    .gauge-bg { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 3; }
     .gauge-fill {
       fill: none;
       stroke: var(--dim);
@@ -498,7 +504,7 @@
     textarea {
       width: 100%;
       flex: 1;
-      min-height: 235px;
+      min-height: 230px;
       resize: none;
       border: 1px solid transparent;
       border-radius: 14px;
@@ -521,7 +527,7 @@
 
     .output-box {
       flex: 1;
-      min-height: 235px;
+      min-height: 230px;
       border-radius: 14px;
       padding: 14px;
       background: rgba(16, 185, 129, 0.03);
@@ -533,9 +539,7 @@
       overflow-y: auto;
     }
 
-    .output-placeholder {
-      color: #475569;
-    }
+    .output-placeholder { color: #475569; }
 
     .pane-foot {
       margin-top: 14px;
@@ -565,12 +569,7 @@
       color: var(--muted);
     }
 
-    .flags-wrap {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .flags-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 
     .flag-chip {
       font-family: "JetBrains Mono", monospace;
@@ -587,7 +586,7 @@
     .section {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 86px 18px 60px;
+      padding: 82px 18px 56px;
     }
 
     .sec-head {
@@ -603,11 +602,7 @@
       margin-bottom: 10px;
     }
 
-    .sec-head p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.55;
-    }
+    .sec-head p { color: var(--muted); font-size: 16px; line-height: 1.55; }
 
     .curr-toggle {
       margin-top: 22px;
@@ -653,13 +648,10 @@
       display: flex;
       flex-direction: column;
       backdrop-filter: blur(14px);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .price-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-    }
+    .price-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
 
     .price-card.featured {
       background: linear-gradient(180deg, rgba(139, 92, 246, 0.16) 0%, rgba(15, 17, 26, 0.92) 55%);
@@ -690,42 +682,11 @@
       box-shadow: none;
     }
 
-    .plan-name {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .plan-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 20px;
-      line-height: 1.45;
-    }
-
-    .plan-price {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 40px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .plan-price span {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-left: 3px;
-    }
-
-    .plan-sub {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      color: var(--emerald-bright);
-      margin-bottom: 22px;
-    }
+    .plan-name { font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .plan-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; line-height: 1.45; }
+    .plan-price { font-family: "Space Grotesk", sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+    .plan-price span { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+    .plan-sub { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--emerald-bright); margin-bottom: 22px; }
 
     .plan-list {
       list-style: none;
@@ -738,31 +699,37 @@
       color: #CBD5E1;
     }
 
-    .plan-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      line-height: 1.45;
-    }
-
-    .plan-list li::before {
-      content: "✦";
-      color: var(--cyan-bright);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+    .plan-list li { display: flex; align-items: flex-start; gap: 9px; line-height: 1.45; }
+    .plan-list li::before { content: "✦"; color: var(--cyan-bright); font-weight: 700; flex-shrink: 0; }
 
     /* Footer */
     footer {
-      text-align: center;
-      padding: 36px 20px 56px;
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 30px 20px 54px;
       color: var(--dim);
       font-size: 13px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* License Key Modal */
+    .footer-links { display: flex; align-items: center; gap: 18px; }
+    .footer-links a, .footer-links button {
+      color: var(--muted);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--text); }
+
+    /* Modals & History Drawer */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -778,7 +745,9 @@
 
     .modal {
       width: 100%;
-      max-width: 430px;
+      max-width: 470px;
+      max-height: 86vh;
+      overflow-y: auto;
       background: #0D101B;
       border: 1px solid rgba(139, 92, 246, 0.45);
       border-radius: 22px;
@@ -786,18 +755,8 @@
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(139, 92, 246, 0.18);
     }
 
-    .modal h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .modal p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
+    .modal h3 { font-family: "Space Grotesk", sans-serif; font-size: 22px; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
 
     .key-input {
       width: 100%;
@@ -813,21 +772,68 @@
       margin-bottom: 10px;
     }
 
-    .key-input:focus {
-      border-color: var(--violet);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+    .key-input:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18); }
+    .key-msg { min-height: 20px; font-size: 12.5px; margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    /* FAQ Cards inside Support Modal */
+    .faq-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
     }
 
-    .key-msg {
-      min-height: 20px;
-      font-size: 12.5px;
-      margin-bottom: 14px;
+    .faq-q { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .faq-a { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .support-box {
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(139, 92, 246, 0.35);
     }
 
-    .modal-actions {
+    .support-email-row {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* History Cards */
+    .history-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--cyan-bright);
+      margin-bottom: 8px;
+    }
+
+    .history-preview {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     @media (max-width: 900px) {
@@ -835,7 +841,8 @@
       .pane:first-child { border-right: none; border-bottom: 1px solid var(--border); }
       .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
       .nav-links, .live-badge { display: none; }
-      .hero { padding-top: 38px; }
+      .hero { padding-top: 34px; }
+      footer { justify-content: center; text-align: center; }
     }
   </style>
 </head>
@@ -857,6 +864,7 @@
       <div class="nav-links">
         <a href="#studio">Humanizer</a>
         <a href="#pricing">Pricing</a>
+        <button class="nav-link-btn" id="btn-nav-support" type="button">Support</button>
       </div>
 
       <div class="nav-actions">
@@ -870,7 +878,7 @@
   <header class="hero">
     <div class="eyebrow">⚡ Next-Gen AI Humanizer &amp; Signal Scanner</div>
     <h1>Make AI drafts sound <span class="grad-text">100% human.</span></h1>
-    <p>Strip robotic ChatGPT clichés, fix flat sentence rhythm, and drop AI-detector signals in one click — without losing your exact meaning.</p>
+    <p>Strip robotic AI clichés, fix flat sentence rhythm, and drop AI-detector signals in one click — without losing your exact meaning.</p>
     <div class="trust-strip">
       <span>✦ 3 free runs included</span>
       <span>⚡ 2-sec Neural rewrite</span>
@@ -891,8 +899,22 @@
           </div>
           <div class="tool-right">
             <span class="usage-pill" id="usage-pill">3 free runs left</span>
-            <button class="btn btn-ghost" id="btn-sample" type="button" style="padding:7px 13px; font-size:12.5px;">⚡ Load Sample Text</button>
+            <button class="btn btn-ghost" id="btn-open-history" type="button" style="padding:7px 12px; font-size:12.5px;">🕒 History (<span id="hist-count">0</span>)</button>
+            <button class="btn btn-ghost" id="btn-sample" type="button" style="padding:7px 12px; font-size:12.5px;">⚡ Load Template</button>
           </div>
+        </div>
+
+        <!-- Content Presets / Use-Case Bar -->
+        <div class="presets-bar">
+          <div class="presets-left">
+            <span class="presets-label">Preset:</span>
+            <button class="preset-chip active" data-preset="general" type="button">✨ General</button>
+            <button class="preset-chip" data-preset="script" type="button">🎬 Reel / YT Script</button>
+            <button class="preset-chip" data-preset="essay" type="button">🎓 Essay</button>
+            <button class="preset-chip" data-preset="social" type="button">💼 LinkedIn / X</button>
+            <button class="preset-chip" data-preset="email" type="button">✉️ Work Email</button>
+          </div>
+          <span class="preset-tip" id="preset-tip">Tip: Best for blogs, articles &amp; everyday drafts.</span>
         </div>
 
         <div class="panes">
@@ -905,7 +927,7 @@
                 <span id="before-label">Paste text to scan</span>
               </div>
             </div>
-            <textarea id="input-text" placeholder="Paste your AI-generated draft here..."></textarea>
+            <textarea id="input-text" placeholder="Paste your AI-generated draft here (or click ⚡ Load Template above)..."></textarea>
             <div class="pane-foot">
               <span id="word-count">0 / 300 words (Free)</span>
               <div style="display:flex; gap:8px;">
@@ -940,7 +962,7 @@
             <span id="flags-list">None yet — paste a draft above.</span>
           </div>
           <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--dim);">
-            Tip: Hit <strong style="color:var(--cyan-bright);">Load Sample Text</strong> to test the Before → After drop
+            Pick a <strong style="color:var(--cyan-bright);">Preset</strong> + click <strong style="color:var(--cyan-bright);">Load Template</strong> to test
           </div>
         </div>
       </div>
@@ -959,10 +981,9 @@
     </div>
 
     <div class="pricing-grid">
-      <!-- Monthly -->
       <div class="price-card">
         <div class="plan-name">Monthly Pro</div>
-        <div class="plan-desc">Flexible month-to-month access for assignments, posts &amp; emails.</div>
+        <div class="plan-desc">Flexible month-to-month access for assignments, scripts &amp; emails.</div>
         <div class="plan-price" id="p-mo">₹299<span>/mo</span></div>
         <div class="plan-sub" id="s-mo">Billed monthly</div>
         <ul class="plan-list">
@@ -974,7 +995,6 @@
         <button class="btn btn-white" data-plan="monthly" type="button" style="width:100%;">Get Monthly Pro</button>
       </div>
 
-      <!-- 6 Months -->
       <div class="price-card">
         <div class="save-ribbon soft">Save 25%</div>
         <div class="plan-name">6-Month Pass</div>
@@ -990,7 +1010,6 @@
         <button class="btn btn-white" data-plan="sixMonth" type="button" style="width:100%;">Get 6-Month Pass</button>
       </div>
 
-      <!-- 1 Year -->
       <div class="price-card featured">
         <div class="save-ribbon">Best Value · Save 40%</div>
         <div class="plan-name">1-Year Pro</div>
@@ -1001,7 +1020,7 @@
           <li>Everything in 6-Month Pass</li>
           <li>Unlimited word length &amp; fastest speed</li>
           <li>All future tone modes &amp; early feature drops</li>
-          <li>Direct priority support</li>
+          <li>Direct priority email support</li>
         </ul>
         <button class="btn btn-neon" data-plan="yearly" type="button" style="width:100%;">Get 1-Year Pro ✦</button>
       </div>
@@ -1009,14 +1028,20 @@
   </section>
 
   <footer>
-    RealTone · Built for writers, students &amp; creators who want their voice back.
+    <div>RealTone · Built for writers, students &amp; creators who want their voice back.</div>
+    <div class="footer-links">
+      <a href="#studio">Humanizer</a>
+      <a href="#pricing">Pricing</a>
+      <button id="btn-foot-support" type="button">Help &amp; Support</button>
+      <a href="mailto:learningbyte010@gmail.com">learningbyte010@gmail.com</a>
+    </div>
   </footer>
 
   <!-- License Key Modal -->
   <div class="modal-backdrop" id="key-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <h3 id="modal-title">Unlock RealTone Pro ✦</h3>
-      <p>Paste the license key from your payment confirmation email to activate unlimited rewrites and all tone modes.</p>
+      <p>Paste the license key from your payment confirmation page or receipt email to activate unlimited rewrites and all tone modes.</p>
       <input class="key-input" id="key-input" type="text" placeholder="REALTONE-PRO-2026" autocomplete="off" />
       <div class="key-msg" id="key-msg"></div>
       <div class="modal-actions">
@@ -1026,13 +1051,60 @@
     </div>
   </div>
 
+  <!-- Support & FAQ Modal -->
+  <div class="modal-backdrop" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-title">
+    <div class="modal">
+      <h3 id="support-title">Help &amp; Support 💬</h3>
+      <p>Quick answers below — or email us directly and we'll get back to you fast.</p>
+
+      <div class="faq-item">
+        <div class="faq-q">Where do I find my Pro license key after paying?</div>
+        <div class="faq-a">Your key appears immediately on your Gumroad receipt page and is also sent to your email. Click <strong>Enter Key</strong> at the top right to unlock Pro.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which mode should I pick for Reels or YouTube scripts?</div>
+        <div class="faq-a">Pick the <strong>🎬 Reel / YT Script</strong> preset with <strong>Casual</strong> mode — it keeps sentences punchy and natural for speaking out loud.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you store or share my drafts?</div>
+        <div class="faq-a">No. Your text is processed live and never stored on our servers. Your History drawer is saved privately inside your own browser only.</div>
+      </div>
+
+      <div class="support-box">
+        <div style="font-size:13px; font-weight:600; color:var(--text);">Need personal help or billing support?</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--cyan-bright); margin-top:4px;">learningbyte010@gmail.com</div>
+        <div class="support-email-row">
+          <a class="btn btn-neon" href="mailto:learningbyte010@gmail.com?subject=RealTone%20Support%20Request" style="padding:8px 15px; font-size:12.5px;">Email Support ✉️</a>
+          <button class="btn btn-ghost" id="btn-copy-email" type="button" style="padding:8px 14px; font-size:12.5px;">Copy Email</button>
+          <button class="btn btn-ghost" id="btn-close-support" type="button" style="padding:8px 14px; font-size:12.5px;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent History Modal -->
+  <div class="modal-backdrop" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="modal">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <h3 id="history-title" style="margin:0;">Recent Rewrites 🕒</h3>
+        <button class="btn btn-ghost" id="btn-clear-history" type="button" style="padding:5px 11px; font-size:11.5px;">Clear All</button>
+      </div>
+      <p>Your last 10 rewrites are saved privately right in your browser.</p>
+      <div id="history-list"></div>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button class="btn btn-ghost" id="btn-close-history" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   // ==========================================================
-  // REALTONE CONFIGURATION — Paste your payment links here
+  // REALTONE CONFIGURATION
   // ==========================================================
   const CONFIG = {
     FREE_RUNS_TOTAL: 3,
     FREE_WORD_LIMIT: 300,
+    SUPPORT_EMAIL: "learningbyte010@gmail.com",
     VALID_KEYS: ["REALTONE-PRO-2026", "REALTONE-6M-2026", "REALTONE-1Y-2026"],
     CHECKOUT_URLS: {
       INR: {
@@ -1048,23 +1120,52 @@
     }
   };
 
+  const PRESETS = {
+    general: {
+      mode: "natural",
+      tip: "Tip: Best for blogs, articles & everyday drafts.",
+      sample: "In today's fast-paced world, it is important to note that businesses must leverage cutting-edge artificial intelligence tools to seamlessly optimize their workflows. Furthermore, delving into robust automation strategies is paramount for fostering long-term growth. Moreover, utilizing a holistic approach serves as a testament to modern innovation and unlocks the potential for unprecedented synergy across teams."
+    },
+    script: {
+      mode: "casual",
+      tip: "Tip: Casual mode turns stiff AI scripts into natural spoken hooks for Reels & YouTube.",
+      sample: "In today's fast-paced world, it is important to note that most content creators struggle to leverage cutting-edge storytelling techniques to seamlessly hook their viewers. Furthermore, delving into robust retention hooks is paramount for fostering viral growth on social media. In conclusion, utilizing a holistic script framework unlocks the potential for unprecedented audience engagement."
+    },
+    essay: {
+      mode: "natural",
+      tip: "Tip: Strips robotic transitions while keeping your exact facts & citations intact.",
+      sample: "Furthermore, it is important to note that renewable energy infrastructure serves as a testament to modern engineering progress. Moreover, delving into robust grid storage solutions is paramount for fostering sustainable urban development. Utilizing a holistic policy framework unlocks the potential to seamlessly reduce carbon emissions across industrial sectors."
+    },
+    social: {
+      mode: "casual",
+      tip: "Tip: Kills corporate buzzwords so your LinkedIn & X posts sound like a real founder.",
+      sample: "In today's ever-evolving landscape, I am thrilled to delve into how our team leveraged cutting-edge workflows to seamlessly foster unprecedented synergy. Furthermore, adopting a holistic mindset is paramount to unlocking the potential of modern productivity. In conclusion, consistency truly serves as a testament to long-term success."
+    },
+    email: {
+      mode: "natural",
+      tip: "Tip: Makes outreach and client emails sound sharp, warm, and genuinely typed by hand.",
+      sample: "I hope this email finds you well in today's fast-paced world. It is important to note that our robust platform can seamlessly leverage automation to optimize your client onboarding workflows. Furthermore, I would love to delve into a holistic strategy to foster synergy between our teams. Please let me know if you are available to discuss this game-changer."
+    }
+  };
+
   const AI_CLICHES = [
     "in today's fast-paced world", "it is important to note", "delve", "delving",
     "furthermore", "moreover", "leverage", "seamlessly", "cutting-edge",
     "paramount", "holistic", "synergy", "foster", "testament to", "robust",
-    "unlock the potential", "unlocks the potential", "tapestry", "game-changer",
-    "revolutionize", "in conclusion", "ever-evolving", "realm of", "spearhead"
+    "unlock the potential", "unlocks the potential", "unlocking the potential",
+    "tapestry", "game-changer", "revolutionize", "in conclusion", "ever-evolving",
+    "realm of", "spearhead", "i hope this email finds you well"
   ];
-
-  const SAMPLE_AI_TEXT = "In today's fast-paced world, it is important to note that businesses must leverage cutting-edge artificial intelligence tools to seamlessly optimize their workflows. Furthermore, delving into robust automation strategies is paramount for fostering long-term growth. Moreover, utilizing a holistic approach serves as a testament to modern innovation and unlocks the potential for unprecedented synergy across teams.";
 
   const state = {
     mode: "natural",
+    preset: "general",
     currency: "INR",
     isPro: localStorage.getItem("realtone_pro") === "true",
     runsLeft: localStorage.getItem("realtone_runs") !== null
       ? Number(localStorage.getItem("realtone_runs"))
-      : CONFIG.FREE_RUNS_TOTAL
+      : CONFIG.FREE_RUNS_TOTAL,
+    history: JSON.parse(localStorage.getItem("realtone_history") || "[]")
   };
 
   const inputEl = document.getElementById("input-text");
@@ -1079,6 +1180,7 @@
   const afterLabelEl = document.getElementById("after-label");
   const flagsListEl = document.getElementById("flags-list");
   const statusNoteEl = document.getElementById("status-note");
+  const histCountEl = document.getElementById("hist-count");
 
   function countWords(str) {
     const t = str.trim();
@@ -1143,6 +1245,8 @@
       usagePillEl.classList.remove("pro");
     }
 
+    histCountEl.textContent = String(state.history.length);
+
     const { score, hits } = analyzeAI(text);
     renderGauge(beforeScoreEl, beforeRingEl, beforeLabelEl, score, "Paste text to scan", false);
 
@@ -1155,7 +1259,64 @@
     }
   }
 
-  // Fallback local preview rewrite if opened offline without Vercel backend
+  function saveToHistory(input, output, beforeScore, afterScore) {
+    state.history.unshift({
+      id: Date.now(),
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      mode: state.mode,
+      beforeScore,
+      afterScore,
+      input,
+      output
+    });
+    state.history = state.history.slice(0, 10);
+    localStorage.setItem("realtone_history", JSON.stringify(state.history));
+    histCountEl.textContent = String(state.history.length);
+  }
+
+  function renderHistoryList() {
+    const list = document.getElementById("history-list");
+    if (!state.history.length) {
+      list.innerHTML = '<p style="text-align:center; padding:18px 0;">No rewrites yet — humanize a draft and it will appear here automatically.</p>';
+      return;
+    }
+    list.innerHTML = state.history.map((item, idx) => `
+      <div class="history-item">
+        <div class="history-meta">
+          <span>${item.mode.toUpperCase()} · ${item.time}</span>
+          <span>${item.beforeScore ?? "--"}% → ${item.afterScore ?? "--"}% AI</span>
+        </div>
+        <div class="history-preview">${item.output.replace(/</g, "&lt;")}</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-ghost" data-hist-load="${idx}" type="button" style="padding:6px 12px; font-size:12px;">Load in Editor</button>
+          <button class="btn btn-ghost" data-hist-copy="${idx}" type="button" style="padding:6px 12px; font-size:12px;">Copy</button>
+        </div>
+      </div>
+    `).join("");
+
+    list.querySelectorAll("[data-hist-load]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = state.history[Number(btn.dataset.histLoad)];
+        inputEl.value = item.input;
+        outputEl.textContent = item.output;
+        renderGauge(afterScoreEl, afterRingEl, afterLabelEl, item.afterScore, "Waiting for draft", true);
+        syncUI();
+        document.getElementById("history-modal").classList.remove("open");
+      });
+    });
+
+    list.querySelectorAll("[data-hist-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const item = state.history[Number(btn.dataset.histCopy)];
+        try {
+          await navigator.clipboard.writeText(item.output);
+          btn.textContent = "Copied ✓";
+          setTimeout(() => (btn.textContent = "Copy"), 1200);
+        } catch (_) {}
+      });
+    });
+  }
+
   function localDemoHumanize(text) {
     let out = text
       .replace(/In today's fast-paced world,?\s*/gi, "Right now, ")
@@ -1188,6 +1349,7 @@
       return;
     }
 
+    const before = analyzeAI(text);
     const btn = document.getElementById("btn-humanize");
     btn.disabled = true;
     btn.textContent = "Humanizing...";
@@ -1222,6 +1384,8 @@
       ? `<span style="color:var(--emerald-bright);">⚡ Rewritten by RealTone Engine · ${elapsed}s</span>`
       : `Preview mode (live AI active on realtone.vercel.app)`;
 
+    saveToHistory(text, resultText, before.score, after.score);
+
     if (!state.isPro) {
       state.runsLeft = Math.max(0, state.runsLeft - 1);
       localStorage.setItem("realtone_runs", String(state.runsLeft));
@@ -1232,6 +1396,13 @@
   }
 
   // Tone Mode Switching
+  function selectMode(m) {
+    document.querySelectorAll(".mode-pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.mode === m);
+    });
+    state.mode = m;
+  }
+
   document.querySelectorAll(".mode-pill").forEach(btn => {
     btn.addEventListener("click", () => {
       const m = btn.dataset.mode;
@@ -1239,9 +1410,20 @@
         document.getElementById("key-modal").classList.add("open");
         return;
       }
-      document.querySelectorAll(".mode-pill").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.mode = m;
+      selectMode(m);
+    });
+  });
+
+  // Content Presets Switching
+  document.querySelectorAll(".preset-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const key = chip.dataset.preset;
+      state.preset = key;
+      document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      const preset = PRESETS[key];
+      document.getElementById("preset-tip").textContent = preset.tip;
+      selectMode(preset.mode);
     });
   });
 
@@ -1277,21 +1459,16 @@
   // Checkout Buttons
   document.querySelectorAll("[data-plan]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const plan = btn.dataset.plan;
-      const url = CONFIG.CHECKOUT_URLS[state.currency][plan];
-      if (url === "#pricing") {
-        document.getElementById("key-modal").classList.add("open");
-      } else {
-        window.open(url, "_blank", "noopener");
-      }
+      const url = CONFIG.CHECKOUT_URLS[state.currency][btn.dataset.plan];
+      window.open(url, "_blank", "noopener");
     });
   });
 
-  // Controls
+  // Editor Controls
   inputEl.addEventListener("input", syncUI);
   document.getElementById("btn-humanize").addEventListener("click", runHumanize);
   document.getElementById("btn-sample").addEventListener("click", () => {
-    inputEl.value = SAMPLE_AI_TEXT;
+    inputEl.value = PRESETS[state.preset].sample;
     syncUI();
   });
   document.getElementById("btn-clear").addEventListener("click", () => {
@@ -1312,11 +1489,36 @@
     }
   });
 
-  // License Key Modal
-  const modal = document.getElementById("key-modal");
-  document.getElementById("btn-open-key").addEventListener("click", () => modal.classList.add("open"));
-  document.getElementById("btn-close-key").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+  // Modals wiring
+  function wireModal(id, openIds, closeIds) {
+    const el = document.getElementById(id);
+    openIds.forEach(oid => document.getElementById(oid)?.addEventListener("click", () => {
+      if (id === "history-modal") renderHistoryList();
+      el.classList.add("open");
+    }));
+    closeIds.forEach(cid => document.getElementById(cid)?.addEventListener("click", () => el.classList.remove("open")));
+    el.addEventListener("click", e => { if (e.target === el) el.classList.remove("open"); });
+  }
+
+  wireModal("key-modal", ["btn-open-key"], ["btn-close-key"]);
+  wireModal("support-modal", ["btn-nav-support", "btn-foot-support"], ["btn-close-support"]);
+  wireModal("history-modal", ["btn-open-history"], ["btn-close-history"]);
+
+  document.getElementById("btn-copy-email").addEventListener("click", async function() {
+    try {
+      await navigator.clipboard.writeText(CONFIG.SUPPORT_EMAIL);
+      this.textContent = "Copied ✓";
+      setTimeout(() => (this.textContent = "Copy Email"), 1500);
+    } catch (_) {}
+  });
+
+  document.getElementById("btn-clear-history").addEventListener("click", () => {
+    state.history = [];
+    localStorage.removeItem("realtone_history");
+    renderHistoryList();
+    syncUI();
+  });
+
   document.getElementById("btn-activate-key").addEventListener("click", () => {
     const val = document.getElementById("key-input").value.trim().toUpperCase();
     const msg = document.getElementById("key-msg");
@@ -1326,10 +1528,10 @@
       msg.style.color = "var(--emerald-bright)";
       msg.textContent = "Pro unlocked! Enjoy unlimited rewrites.";
       syncUI();
-      setTimeout(() => modal.classList.remove("open"), 900);
+      setTimeout(() => document.getElementById("key-modal").classList.remove("open"), 900);
     } else {
       msg.style.color = "var(--rose)";
-      msg.textContent = "Invalid key. Check your email (Test key: REALTONE-PRO-2026).";
+      msg.textContent = "Invalid key. Check your receipt email (or contact support).";
     }
   });
 
