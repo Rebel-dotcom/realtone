@@ -1042,7 +1042,7 @@
     <div class="modal">
       <h3 id="modal-title">Unlock RealTone Pro ✦</h3>
       <p>Paste the license key from your payment confirmation page or receipt email to activate unlimited rewrites and all tone modes.</p>
-      <input class="key-input" id="key-input" type="text" placeholder="REALTONE-PRO-2026" autocomplete="off" />
+      <input class="key-input" id="key-input" type="text" placeholder="Paste your Gumroad license key" autocomplete="off" />
       <div class="key-msg" id="key-msg"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="btn-close-key" type="button">Cancel</button>
@@ -1105,7 +1105,6 @@
     FREE_RUNS_TOTAL: 3,
     FREE_WORD_LIMIT: 300,
     SUPPORT_EMAIL: "learningbyte010@gmail.com",
-    VALID_KEYS: ["REALTONE-PRO-2026", "REALTONE-6M-2026", "REALTONE-1Y-2026"],
     CHECKOUT_URLS: {
       INR: {
         monthly: "https://rebelking0.gumroad.com/l/wjron",
@@ -1157,11 +1156,26 @@
     "realm of", "spearhead", "i hope this email finds you well"
   ];
 
+  function loadStoredLicense() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("realtone_license") || "null");
+      if (raw && raw.key && raw.expiresAt && Date.now() < raw.expiresAt) {
+        return raw;
+      }
+      if (raw) localStorage.removeItem("realtone_license");
+    } catch (_) {}
+    localStorage.removeItem("realtone_pro");
+    return null;
+  }
+
+  const initialLic = loadStoredLicense();
+
   const state = {
     mode: "natural",
     preset: "general",
     currency: "INR",
-    isPro: localStorage.getItem("realtone_pro") === "true",
+    license: initialLic,
+    isPro: Boolean(initialLic),
     runsLeft: localStorage.getItem("realtone_runs") !== null
       ? Number(localStorage.getItem("realtone_runs"))
       : CONFIG.FREE_RUNS_TOTAL,
@@ -1237,8 +1251,9 @@
       ? `${words} words · Pro Unlimited`
       : `${words} / ${CONFIG.FREE_WORD_LIMIT} words (Free)`;
 
-    if (state.isPro) {
-      usagePillEl.textContent = "PRO UNLIMITED ✦";
+    if (state.isPro && state.license) {
+      const dLeft = Math.max(1, Math.ceil((state.license.expiresAt - Date.now()) / 86400000));
+      usagePillEl.textContent = `PRO · ${dLeft}d left ✦`;
       usagePillEl.classList.add("pro");
     } else {
       usagePillEl.textContent = `${state.runsLeft} free runs left`;
@@ -1519,21 +1534,73 @@
     syncUI();
   });
 
-  document.getElementById("btn-activate-key").addEventListener("click", () => {
-    const val = document.getElementById("key-input").value.trim().toUpperCase();
+  async function verifyLicenseKey(key, checkOnly) {
+    const res = await fetch("/api/verify-key", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ license_key: key, check_only: checkOnly })
+    });
+    return await res.json();
+  }
+
+  document.getElementById("btn-activate-key").addEventListener("click", async () => {
+    const key = document.getElementById("key-input").value.trim();
     const msg = document.getElementById("key-msg");
-    if (CONFIG.VALID_KEYS.includes(val)) {
-      state.isPro = true;
-      localStorage.setItem("realtone_pro", "true");
-      msg.style.color = "var(--emerald-bright)";
-      msg.textContent = "Pro unlocked! Enjoy unlimited rewrites.";
-      syncUI();
-      setTimeout(() => document.getElementById("key-modal").classList.remove("open"), 900);
-    } else {
+    const btn = document.getElementById("btn-activate-key");
+    if (!key) {
       msg.style.color = "var(--rose)";
-      msg.textContent = "Invalid key. Check your receipt email (or contact support).";
+      msg.textContent = "Please paste your Gumroad license key.";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Verifying...";
+    msg.style.color = "var(--cyan-bright)";
+    msg.textContent = "Checking your license key & plan expiry...";
+
+    try {
+      const data = await verifyLicenseKey(key, false);
+      if (data.valid) {
+        state.license = { key, plan: data.plan, expiresAt: data.expiresAt };
+        state.isPro = true;
+        localStorage.setItem("realtone_license", JSON.stringify(state.license));
+        msg.style.color = "var(--emerald-bright)";
+        msg.textContent = `${data.plan} unlocked! (${data.daysLeft} days remaining)`;
+        syncUI();
+        setTimeout(() => document.getElementById("key-modal").classList.remove("open"), 1100);
+      } else {
+        state.license = null;
+        state.isPro = false;
+        localStorage.removeItem("realtone_license");
+        msg.style.color = "var(--rose)";
+        msg.textContent = data.error || "Invalid or expired license key.";
+        syncUI();
+      }
+    } catch (_) {
+      msg.style.color = "var(--rose)";
+      msg.textContent = "Could not connect to license server. Try again in a moment.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Activate Key";
     }
   });
+
+  // Auto-verify stored license on page load so expired/refunded plans lock automatically
+  if (state.license && state.license.key) {
+    verifyLicenseKey(state.license.key, true).then(data => {
+      if (!data.valid) {
+        state.license = null;
+        state.isPro = false;
+        localStorage.removeItem("realtone_license");
+        syncUI();
+        statusNoteEl.innerHTML = `<span style="color:var(--rose);">${data.error || "Your Pro plan has expired. Please renew."}</span>`;
+      } else {
+        state.license.expiresAt = data.expiresAt;
+        state.license.plan = data.plan;
+        localStorage.setItem("realtone_license", JSON.stringify(state.license));
+        syncUI();
+      }
+    }).catch(() => {});
+  }
 
   syncUI();
 </script>
